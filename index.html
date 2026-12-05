@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A simple, privacy-friendly budget tracker for university students.">
+  <title>OpenStudent Budget</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-icon">◈</span> OpenStudent<span class="brand-light">Budget</span></a>
+      <p class="nav-label">WORKSPACE</p>
+      <button class="nav active" data-view="overview">▦ &nbsp; Overview</button>
+      <button class="nav" data-view="transactions">↕ &nbsp; Transactions</button>
+      <button class="nav" data-view="budgets">◷ &nbsp; Budgets</button>
+      <div class="privacy"><b>🔒 Your data stays yours</b><p>Your information is saved only in this browser. No account or bank connection is needed.</p></div>
+      <a class="github" href="https://github.com/sbdn29kyzp-cell/openstudent-budget" target="_blank" rel="noreferrer">Open-source project ↗</a>
+    </aside>
+    <main>
+      <header class="topbar">
+        <div><p class="eyebrow">YOUR MONEY, MADE CLEAR</p><h1 id="page-title">Your overview</h1></div>
+        <div class="top-actions"><label class="currency">Currency <select id="currency"><option>ARS</option><option>USD</option><option>EUR</option><option>BRL</option></select></label><button class="primary" id="add-btn">＋ Add transaction</button></div>
+      </header>
+
+      <section class="view active" id="overview">
+        <div class="intro"><div><h2>Good money habits start here.</h2><p>A simple snapshot of your student finances.</p></div><span class="pill" id="month-label"></span></div>
+        <div class="stats">
+          <article class="stat balance"><span>Total balance</span><strong id="balance">$0</strong><small>All-time income minus expenses</small></article>
+          <article class="stat"><span>Income this month</span><strong id="income">$0</strong><small>Money coming in</small></article>
+          <article class="stat"><span>Expenses this month</span><strong id="expenses">$0</strong><small>Money going out</small></article>
+          <article class="stat"><span>Monthly savings</span><strong id="savings">$0</strong><small id="savings-note">Income minus expenses</small></article>
+        </div>
+        <div class="columns">
+          <article class="panel"><div class="panel-head"><div><h3>Spending by category</h3><p>Where your money went this month</p></div></div><div id="category-chart" class="empty">Add an expense to see your spending breakdown.</div></article>
+          <article class="panel"><div class="panel-head"><div><h3>Budget progress</h3><p>Keep your spending on track</p></div><button class="link" data-go="budgets">Manage ↗</button></div><div id="budget-preview" class="empty">Set a monthly budget to track your goals.</div></article>
+        </div>
+        <article class="panel"><div class="panel-head"><div><h3>Recent transactions</h3><p>Your latest money movements</p></div><button class="link" data-go="transactions">View all ↗</button></div><div id="recent-list" class="empty">No transactions yet.</div></article>
+      </section>
+
+      <section class="view" id="transactions">
+        <div class="section-head"><div><h2>Transactions</h2><p>Every income and expense, all in one place.</p></div><button class="primary" id="add-btn-2">＋ Add transaction</button></div>
+        <article class="panel"><div class="filters"><input id="search" placeholder="Search transactions…"><select id="type-filter"><option value="all">All types</option><option value="income">Income</option><option value="expense">Expenses</option></select></div><div id="all-list" class="empty">No transactions yet.</div></article>
+      </section>
+
+      <section class="view" id="budgets">
+        <div class="section-head"><div><h2>Monthly budgets</h2><p>Choose limits that make sense for your student life.</p></div><button class="primary" id="budget-btn">＋ Set a budget</button></div>
+        <div id="budget-summary" class="stats three"></div><div id="budget-list" class="budget-grid empty">No budgets yet. Set a limit for a category.</div>
+        <div class="tip"><b>✦ A small tip</b><p>Start with essentials like food, transport and study materials. You can adjust your limits whenever your situation changes.</p></div>
+      </section>
+      <footer>Made for students, by the open-source community. <span>OpenStudent Budget · v0.1.0</span></footer>
+    </main>
+  </div>
+
+  <dialog id="transaction-modal">
+    <form id="transaction-form">
+      <div class="modal-head"><div><p class="eyebrow">YOUR MONEY</p><h2>Add transaction</h2></div><button type="button" class="close" data-close="transaction-modal">×</button></div>
+      <div class="toggle"><button type="button" class="selected" data-type="expense">Expense</button><button type="button" data-type="income">Income</button></div>
+      <label>Description<input id="description" required maxlength="60" placeholder="e.g. Groceries, scholarship…"></label>
+      <div class="two"><label>Amount<input id="amount" type="number" min="0.01" step="0.01" required placeholder="0.00"></label><label>Date<input id="date" type="date" required></label></div>
+      <label>Category<select id="category"></select></label>
+      <label>Notes (optional)<textarea id="notes" rows="2" maxlength="160" placeholder="Add a note…"></textarea></label>
+      <div class="modal-actions"><button type="button" class="secondary" data-close="transaction-modal">Cancel</button><button class="primary" type="submit">Save transaction</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="budget-modal">
+    <form id="budget-form">
+      <div class="modal-head"><div><p class="eyebrow">PLAN AHEAD</p><h2>Set a monthly budget</h2></div><button type="button" class="close" data-close="budget-modal">×</button></div>
+      <label>Category<select id="budget-category"></select></label>
+      <label>Monthly limit<input id="budget-limit" type="number" min="0.01" step="0.01" required placeholder="e.g. 80000"></label>
+      <div class="modal-actions"><button type="button" class="secondary" data-close="budget-modal">Cancel</button><button class="primary" type="submit">Save budget</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
